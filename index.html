@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Academic statistics portfolio showcasing datasets, probability analysis, and statistical projects." />
+  <title>Statistics Portfolio | Devyani Patil</title>
+  <style>
+    :root {
+      --navy: #142b4a;
+      --blue: #285b8f;
+      --ink: #263445;
+      --muted: #687789;
+      --paper: #ffffff;
+      --wash: #f3f6fa;
+      --line: #dce4ed;
+      --gold: #b58a45;
+      --green: #2f725e;
+      --shadow: 0 14px 36px rgba(20,43,74,.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--wash); color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif; line-height: 1.65;
+    }
+    a { color: var(--blue); }
+    .sans, nav, .eyebrow, .btn, .tag, .meta, .footer, .edit-note, .field-label {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .topbar {
+      background: var(--navy); color: #fff; padding: 13px 22px;
+      font: 12px Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .topbar-inner, .wrap { max-width: 1080px; margin: auto; }
+    nav {
+      background: #fff; border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 5;
+    }
+    .nav-inner {
+      max-width: 1080px; margin: auto; padding: 13px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { color: var(--navy); font-weight: 700; letter-spacing: .02em; }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--blue); }
+    .hero {
+      background: linear-gradient(120deg, #142b4a, #244e78);
+      color: white; padding: 76px 22px 70px;
+      position: relative; overflow: hidden;
+    }
+    .hero:after {
+      content: "∑"; position: absolute; right: max(4vw, calc((100vw - 1080px)/2));
+      top: 5px; font-size: 260px; line-height: 1; color: rgba(255,255,255,.055);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 1080px; margin: auto; position: relative; z-index: 1; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: 11px; color: #d8c29b; font-weight: 700; }
+    h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.08; margin: 16px 0; font-weight: 500; }
+    .hero p { max-width: 650px; color: #e0e8f0; font-size: 17px; margin: 0 0 26px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; color: #d7e0ea; font: 13px Arial, sans-serif; }
+    .hero-meta span:before { content: "•"; color: #d8c29b; margin-right: 9px; }
+    .wrap { padding: 0 22px; }
+    section { padding: 64px 0; }
+    .section-head { margin-bottom: 26px; }
+    .section-head .eyebrow { color: var(--gold); }
+    h2 { color: var(--navy); font-size: 31px; line-height: 1.2; font-weight: 500; margin: 7px 0 8px; }
+    .section-intro { color: var(--muted); max-width: 720px; margin: 0; font-size: 15px; }
+    .about-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 22px; }
+    .panel, .project, .skill {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .panel { padding: 25px; }
+    .panel p { margin-top: 0; }
+    .facts { display: grid; gap: 13px; }
+    .fact { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .fact:last-child { border: 0; padding: 0; }
+    .field-label { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 3px; }
+    .fact strong { color: var(--navy); font-size: 14px; }
+    .project-list { display: grid; gap: 18px; }
+    .project { padding: 25px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; }
+    .project h3 { color: var(--navy); margin: 9px 0 5px; font-size: 22px; font-weight: 500; }
+    .project p { margin: 0 0 13px; color: var(--muted); font-size: 14px; max-width: 680px; }
+    .tag {
+      display: inline-block; background: #edf3f8; color: var(--blue); border-radius: 30px;
+      padding: 5px 10px; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700;
+    }
+    .project-no { color: #d7e0e9; font-size: 38px; }
+    .btn {
+      display: inline-block; text-decoration: none; border-radius: 6px; padding: 10px 15px;
+      background: var(--navy); color: white; font-size: 12px; font-weight: 700;
+      letter-spacing: .02em; transition: .2s;
+    }
+    .btn:hover { background: var(--blue); transform: translateY(-1px); }
+    .btn.secondary { background: #edf3f8; color: var(--navy); border: 1px solid var(--line); }
+    .btn.secondary:hover { background: #e1eaf2; }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .skill { padding: 20px; box-shadow: none; }
+    .skill h3 { margin: 0 0 5px; color: var(--navy); font-size: 17px; font-weight: 500; }
+    .skill p { margin: 0; color: var(--muted); font: 13px/1.6 Arial, sans-serif; }
+    .note {
+      border-left: 3px solid var(--gold); background: #fff; padding: 17px 20px;
+      color: var(--muted); font-size: 13px; margin-top: 22px;
+    }
+    .contact {
+      background: #eaf0f6; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 25px; flex-wrap: wrap; }
+    .contact-card p { margin: 0; color: var(--muted); }
+    footer { background: var(--navy); color: #d5dfeb; padding: 23px 22px; font: 12px Arial, sans-serif; }
+    .footer-inner { max-width: 1080px; margin: auto; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .edit-note { font-size: 11px; color: #7b8794; margin-top: 20px; }
+    @media (max-width: 700px) {
+      .nav-inner { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .nav-links { gap: 14px; }
+      .hero { padding: 58px 0; }
+      .hero:after { right: -20px; font-size: 180px; }
+      .about-grid, .skills { grid-template-columns: 1fr; }
+      .project { grid-template-columns: 1fr; }
+      .project-no { display: none; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="topbar-inner">Academic Portfolio &nbsp; / &nbsp; Statistics & Data Analysis</div></div>
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">Devyani's &nbsp; STATISTICS PORTFOLIO</div>
+      <div class="nav-links">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Learning through data</div>
+      <h1>Statistics<br>Portfolio</h1>
+      <p>A collection of academic work exploring probability, statistical distributions, datasets and the stories that data can reveal.</p>
+      <div class="hero-meta">
+        <span>Devyani Patil</span><span>Academic Year 2026–27</span><span>Statistics for Data Science I</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">01 / Profile</div>
+          <h2>About Me</h2>
+          <p class="section-intro">An introduction to my academic interests and approach to learning statistics.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>Hello! I am <strong>Devyani Patil</strong>, a student interested in understanding how statistical concepts can be applied to real-world situations. Through these projects, I aim to develop my skills in data organisation, probability, interpretation and analytical thinking.</p>
+            <p>This portfolio documents my learning process, datasets, calculations and project outcomes.</p>
+          </div>
+          <div class="panel facts">
+            <div class="fact"><span class="field-label">Name</span><strong>Devyani Patil</strong></div>
+            <div class="fact"><span class="field-label">Programme / College</span><strong>BS in Data Science and Applications [IIT Madras]</strong></div>
+            <div class="fact"><span class="field-label">Academic year</span><strong>2026–27</strong></div>
+            <div class="fact"><span class="field-label">Area of interest</span><strong>Statistics for Data Science I </strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" style="background:#edf2f7;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">02 / Selected work</div>
+          <h2>Projects & Assignments</h2>
+          <p class="section-intro">Each project includes its objective, dataset and supporting analysis. Replace the sample links with your own shareable Google Sheets URLs.</p>
+        </div>
+        <div class="project-list">
+          <article class="project">
+            <div>
+              <span class="tag">Probability · Binomial Distribution</span>
+              <h3>Seed Germination Analysis</h3>
+              <p>Examining the number of seeds that germinate in trays of 20 seeds, estimating the probability of germination and comparing experimental probabilities with a Binomial model.</p>
+              <a class="btn" href="https://docs.google.com/spreadsheets/d/1nvgraAwq1UEEy8jMb5K18k6T72W33eQblXeV4oKb2hQ/edit?gid=0#gid=0" target="_blank" rel="noopener">Open Google Sheet ↗</a>
+              <a class="btn secondary" href="https://docs.google.com/document/d/1ll-hK8v4RDy3R-k5IOLCchxPdpPYfKzOiVLWey-POT4/edit?tab=t.0" target="_blank" rel="noopener">View Report ↗</a>
+            </div>
+            <div class="project-no">01</div>
+          </article>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">03 / Learning outcomes</div>
+          <h2>Skills & Concepts</h2>
+          <p class="section-intro">Core concepts and practical skills developed through coursework and project work.</p>
+        </div>
+        <div class="skills">
+          <div class="skill"><h3>Probability</h3><p>Events, probability rules and probability distributions.</p></div>
+          <div class="skill"><h3>Statistical Modelling</h3><p>Binomial distribution, assumptions and model comparison.</p></div>
+          <div class="skill"><h3>Data Handling</h3><p>Organising observations, frequency tables and spreadsheets.</p></div>
+          <div class="skill"><h3>Data Visualisation</h3><p>Graphs and clear presentation of statistical results.</p></div>
+          <div class="skill"><h3>Interpretation</h3><p>Explaining findings and identifying model limitations.</p></div>
+          <div class="skill"><h3>Analytical Thinking</h3><p>Connecting mathematical methods with practical questions.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="contact-card">
+          <div>
+            <div class="eyebrow">04 / Contact</div>
+            <h2>Thank you for visiting.</h2>
+            <p>For academic discussion or project-related queries, reach me at the contact below.</p>
+            <p style="margin-top:8px"><strong>Email:</strong> devyanipatil16427@gmail.com</p>
+          </div>
+          <a class="btn" href="mailto:devyanipatil16426@gmail.com">Send an Email ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-inner"><span>© 2026 Devyani Patil · Statistics Portfolio</span><span>Built for academic learning and project documentation</span></div>
+  </footer>
+</body>
+</html>
